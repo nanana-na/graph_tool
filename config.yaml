@@ -61,12 +61,28 @@ grid:
   alpha: 0.7
 
 lines:
+  # ===== マーカー一覧 =====
+  # ""   : マーカーなし
+  # "o"  : 丸（最もよく使う）
+  # "s"  : 四角
+  # "^"  : 上向き三角
+  # "v"  : 下向き三角
+  # "<"  : 左向き三角
+  # ">"  : 右向き三角
+  # "D"  : ひし形（ダイヤ）
+  # "d"  : 細いひし形
+  # "x"  : バツ（線のみ）
+  # "+"  : プラス
+  # "*"  : 星
+  # "."  : 点（かなり小さい）
+  # ","  : ピクセル点（さらに小さい）
+
   # ===== CSV列名を指定 =====
   - column: "lhcp_mea"
     label: "LHCP (Mea.)"
     color: "blue"
     linestyle: "-"
-    marker: "o"
+    marker: "D"
     linewidth: 2.5
     markersize: 6
     markevery: 1
@@ -75,7 +91,7 @@ lines:
     label: "RHCP (Mea.)"
     color: "red"
     linestyle: "-"
-    marker: "s"
+    marker: "+"
     linewidth: 2.5
     markersize: 6
     markevery: 1

@@ -1,0 +1,110 @@
+data:
+  file: "data.csv"   # CSVファイル
+  x_column: "phi"    # x軸に使う列
+
+figure:
+  size: [8, 6]
+  dpi: 300
+  title: #"Radiation Pattern"
+  title_fontsize: 18
+
+  save:
+    enable: true
+    directory: "output"
+    filename: "graph.svg"
+
+font:
+  family: "DejaVu Sans"
+
+axes:
+  xlim: [0, 360]
+  ylim: [-30, 10]
+
+  xlabel: "Azimuth Angle φ [Deg.]"
+  ylabel: "Gain [dBic]"
+  xlabel_fontsize: 18
+  ylabel_fontsize: 18
+
+  xticks_interval: 60
+  yticks_interval: 10
+
+  margin:
+    x: 0
+    y: 0
+
+ticks:
+  direction: "in"
+  length: 6
+  width: 1.2
+  labelsize: 18
+
+grid:
+  enable: true
+
+  # ===== 表示方向 =====
+  # "both" : 縦＋横
+  # "x"    : 縦線のみ
+  # "y"    : 横線のみ（←今回の目的）
+  axis: "both"
+
+  # ===== 線種 =====
+  # "-"  : 実線
+  # "--" : 点線（おすすめ）
+  # ":"  : ドット
+  # "-." : 一点鎖線
+  linestyle: "--"
+
+  # ===== 見た目 =====
+  linewidth: 0.8
+  color: "gray"
+  alpha: 0.7
+
+lines:
+  # ===== CSV列名を指定 =====
+  - column: "lhcp_mea"
+    label: "LHCP (Mea.)"
+    color: "blue"
+    linestyle: "-"
+    marker: "o"
+    linewidth: 2.5
+    markersize: 6
+    markevery: 1
+
+  - column: "rhcp_mea"
+    label: "RHCP (Mea.)"
+    color: "red"
+    linestyle: "-"
+    marker: "s"
+    linewidth: 2.5
+    markersize: 6
+    markevery: 1
+
+  - column: "lhcp_sim"
+    label: "LHCP (Sim.)"
+    color: "blue"
+    linestyle: "--"
+    marker: ""
+    linewidth: 2.5
+
+  - column: "rhcp_sim"
+    label: "RHCP (Sim.)"
+    color: "red"
+    linestyle: "--"
+    marker: ""
+    linewidth: 2.5
+
+legend:
+  show: true
+  loc: "lower center"
+  bbox_to_anchor: [0.5, 1.02]
+  ncol: 2
+  frameon: false
+  fontsize: 18
+
+annotation:
+  enable: false
+
+layout:
+  tight: true
+  rect: [0, 0, 1, 1]
+  pad: 1.0

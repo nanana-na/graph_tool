@@ -2,10 +2,11 @@ data:
   file: "data.csv"   # CSVファイル
   x_column: "phi"    # x軸に使う列
 
+#グラフの設定
 figure:
   size: [8, 6]
   dpi: 300
-  title: #"Radiation Pattern"
+  title: #"Radiation Pattern" #上部のタイトル(記載なしも可能)
   title_fontsize: 18
 
   save:
@@ -44,7 +45,7 @@ grid:
   # ===== 表示方向 =====
   # "both" : 縦＋横
   # "x"    : 縦線のみ
-  # "y"    : 横線のみ（←今回の目的）
+  # "y"    : 横線のみ
   axis: "both"
 
   # ===== 線種 =====

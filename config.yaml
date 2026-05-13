@@ -1,127 +1,143 @@
+# ============================================
+# 基本設定
+# ============================================
+
 data:
-  file: "data.csv"   # CSVファイル
-  x_column: "phi"    # x軸に使う列
+  file: "data.csv"
 
-#グラフの設定
-figure:
-  size: [8, 6]
-  dpi: 300
-  title: #"Radiation Pattern" #上部のタイトル(記載なしも可能)
-  title_fontsize: 18
+  columns:
+    x: "A"
+    y: ["B", "C","D"]
 
-  save:
-    enable: true
-    directory: "output"
-    filename: "graph.svg"
+  labels:
+    y:
+      - "B"
+      - "C"
+      - "D"
+      - "E"
 
-font:
-  family: "DejaVu Sans"
+# ============================================
+# グラフ設定
+# ============================================
 
-axes:
-  xlim: [0, 360]
-  ylim: [-30, 10]
+graph:
 
-  xlabel: "Azimuth Angle φ [Deg.]"
-  ylabel: "Gain [dBic]"
-  xlabel_fontsize: 18
-  ylabel_fontsize: 18
+  title: #"Radiation Pattern"
 
-  xticks_interval: 60
-  yticks_interval: 10
+  xlabel: "Step"
+  ylabel: "Stress"
 
-  margin:
-    x: 0
-    y: 0
+  xlim: [0, 6]
+  ylim: [0, 50]
+
+  fontfamily: "DejaVu Sans"
+
+  fontsize:
+    title: 18
+    label: 18
+    tick: 15
+    legend: 18
+
+# ============================================
+# 目盛り
+# ============================================
 
 ticks:
+  x_interval: 1 #間隔
+  y_interval: 10
+
   direction: "in"
   length: 6
   width: 1.2
-  labelsize: 18
+
+# ============================================
+# Figure
+# ============================================
+
+figure:
+  size: [8, 6]
+  dpi: 120
+
+# ============================================
+# 保存
+# ============================================
+
+save:
+  enable: true
+  directory: "output"
+  filename: "graph.svg"
+
+# ============================================
+# 線設定
+# ============================================
+
+lines:
+
+  - color: "red"
+    linestyle: "-"
+    marker: "o"
+
+  - color: "blue"
+    linestyle: "None"
+    marker: "s"
+
+  - color: "lime"
+    linestyle: "-"
+    marker: "^"
+
+
+  - color: "black"
+    linestyle: "-"
+    marker: "D"
+
+# ===== マーカー一覧 =====
+# "" : マーカーなし 
+# "o" : 丸 
+# "s" : 四角 
+# "^" : 上向き三角 
+# "v" : 下向き三角 
+# "<" : 左向き三角 
+# ">" : 右向き三角 
+# "D" : ひし形
+
+line_common:
+  linewidth: 2.5
+  markersize: 6
+  markevery: 1
+
+# ============================================
+# グリッド
+# ============================================
 
 grid:
   enable: true
-
-  # ===== 表示方向 =====
-  # "both" : 縦＋横
-  # "x"    : 縦線のみ
-  # "y"    : 横線のみ
-  axis: "both"
-
-  # ===== 線種 =====
-  # "-"  : 実線
-  # "--" : 点線（おすすめ）
-  # ":"  : ドット
-  # "-." : 一点鎖線
+  axis: "both" # x,y,both
   linestyle: "--"
-
-  # ===== 見た目 =====
   linewidth: 0.8
   color: "gray"
   alpha: 0.7
 
-lines:
-  # ===== マーカー一覧 =====
-  # ""   : マーカーなし
-  # "o"  : 丸（最もよく使う）
-  # "s"  : 四角
-  # "^"  : 上向き三角
-  # "v"  : 下向き三角
-  # "<"  : 左向き三角
-  # ">"  : 右向き三角
-  # "D"  : ひし形（ダイヤ）
-  # "d"  : 細いひし形
-  # "x"  : バツ（線のみ）
-  # "+"  : プラス
-  # "*"  : 星
-  # "."  : 点（かなり小さい）
-  # ","  : ピクセル点（さらに小さい）
-
-  # ===== CSV列名を指定 =====
-  - column: "lhcp_mea"
-    label: "LHCP (Mea.)"
-    color: "blue"
-    linestyle: "-"
-    marker: "D"
-    linewidth: 2.5
-    markersize: 6
-    markevery: 1
-
-  - column: "rhcp_mea"
-    label: "RHCP (Mea.)"
-    color: "red"
-    linestyle: "-"
-    marker: "+"
-    linewidth: 2.5
-    markersize: 6
-    markevery: 1
-
-  - column: "lhcp_sim"
-    label: "LHCP (Sim.)"
-    color: "blue"
-    linestyle: "--"
-    marker: ""
-    linewidth: 2.5
-
-  - column: "rhcp_sim"
-    label: "RHCP (Sim.)"
-    color: "red"
-    linestyle: "--"
-    marker: ""
-    linewidth: 2.5
+# ============================================
+# 凡例
+# ============================================
 
 legend:
   show: true
-  loc: "lower center"
-  bbox_to_anchor: [0.5, 1.02]
-  ncol: 2
-  frameon: false
-  fontsize: 18
 
-annotation:
-  enable: false
+  loc: "lower center"
+  bbox_to_anchor: [0.5, 0.99]
+
+  ncol: 4
+
+  frameon: false
+
+# ============================================
+# レイアウト
+# ============================================
 
 layout:
   tight: true
-  rect: [0, 0, 1, 1]
+
+  rect: [0, 0, 1, 1.02]
+
   pad: 1.0
